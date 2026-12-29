@@ -1,7 +1,7 @@
-// @ts-strict-ignore
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   CSSProperties,
+  FocusEvent,
   FocusEventHandler,
   KeyboardEvent,
   Ref,
@@ -140,13 +140,13 @@ export function AmountInput({
     fireUpdate(amount * -1);
   }
 
-  function onInputTextChange(val) {
+  function onInputTextChange(val: string) {
     exactAmount.current = null;
     setValue(val || '');
     onChangeValue?.(val);
   }
 
-  function fireUpdate(amount) {
+  function fireUpdate(amount: IntegerAmount) {
     onUpdate?.(amount);
     exactAmount.current = amount;
 
@@ -162,7 +162,7 @@ export function AmountInput({
     setValue(format(Math.abs(amount), 'financial'));
   }
 
-  function onInputAmountBlur(e) {
+  function onInputAmountBlur(e: FocusEvent<HTMLInputElement>) {
     if (!innerRef.current?.contains(e.relatedTarget)) {
       const amount = getAmount();
       fireUpdate(amount);
